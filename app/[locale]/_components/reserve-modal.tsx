@@ -15,6 +15,7 @@ import { createSupabaseBrowserClient } from '@/lib/auth/supabase-browser';
 import { RESERVE_DEPOSIT_WON } from '@/lib/checkout/constants';
 import CountrySelect from './country-select';
 import { openTossPayment, tossClientKey } from '@/lib/payments/toss-client';
+import { bookingWindow } from '@/lib/booking/window';
 import type { Dictionary } from '@/lib/i18n/dictionaries/kr';
 
 export type ReserveSummary = {
@@ -61,23 +62,6 @@ function priceLine(tpl: string, priceWon: number, unit: string, guests: number):
     .replace(/1\s*\{unit\}/, `${guests}${tpl.includes('1 {unit}') ? ' ' : ''}${u}`);
 }
 
-function pad2(n: number): string {
-  return n < 10 ? '0' + n : String(n);
-}
-
-function todayYmd(): string {
-  const d = new Date();
-  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-}
-
-/** 예약 가능 상한 — 오늘 + 3개월 (컨시어지·병원 일정 확정 가능 범위). */
-const MAX_ADVANCE_MONTHS = 3;
-
-function maxYmd(): string {
-  const d = new Date();
-  d.setMonth(d.getMonth() + MAX_ADVANCE_MONTHS);
-  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-}
 
 export function buildInquiryHref(opts: {
   locale: PublicLocale;
@@ -184,7 +168,8 @@ export default function ReserveButton({
   }, [locale]);
 
   // 오늘 날짜는 서버/클라 시간대가 어긋날 수 있어 mount 후 설정
-  useEffect(() => { setMinDate(todayYmd()); setMaxDate(maxYmd()); }, []);
+  // 예약 가능 기간(오늘+3일 ~ 오늘+3개월, 서울 기준) — 서버 /api/checkout/order 검증과 같은 규칙
+  useEffect(() => { const w = bookingWindow(); setMinDate(w.min); setMaxDate(w.max); }, []);
 
   // 가입/로그인을 마치고 ?reserve=1 로 돌아오면 예약을 이어서 진행한다.
   useEffect(() => {

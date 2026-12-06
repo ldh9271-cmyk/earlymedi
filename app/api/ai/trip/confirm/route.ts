@@ -8,6 +8,7 @@ import { submitPublicInquiryAction } from '@/app/[locale]/(public-portal)/inquir
 import { isPublicLocale, type PublicLocale } from '@/lib/i18n/locales';
 import { sendAdminTelegram } from '@/lib/notify/admin-alert';
 import { TRIP_TYPE_KO } from '@/lib/ai/trip-workflow';
+import { isWithinBookingWindow } from '@/lib/booking/window';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,6 +56,8 @@ export async function POST(req: Request): Promise<NextResponse> {
   }
   const contact = { name: body.contact?.name?.trim() || undefined, phone: body.contact?.phone?.trim() || undefined, messenger: body.contact?.messenger?.trim() || undefined };
   const startYmd = body.startYmd || null;
+  // 출발 희망일도 예약 가능 기간(오늘+3일 ~ 오늘+3개월) 안이어야 한다 — 비워 두면 '일정 협의'
+  if (startYmd && !isWithinBookingWindow(startYmd)) return NextResponse.json({ error: 'date_out_of_range' }, { status: 400 });
   await db.update(aiTripPlans).set({
     status: 'help_requested', helpRequestedAt: new Date(), contact, startYmd, userId: user.id, email: user.email, updatedAt: new Date(),
   }).where(eq(aiTripPlans.id, plan.id));

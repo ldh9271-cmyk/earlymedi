@@ -1,9 +1,14 @@
 /**
- * 예약 가능 기간 — 오늘(서울)부터 3개월 이내. founder 요구 (컨시어지·병원이 일정을 확정할 수 있는 범위).
+ * 예약 가능 기간 — 서울 기준 오늘 + 3일부터 오늘 + 3개월까지.
+ *  - 하한(BOOKING_LEAD_DAYS): 2026-12-06 Early 지시 "모든 예약은 당일 이후 3일 이후로" — 병원·업체가 일정을
+ *    확인하고 확정할 시간을 두기 위해 오늘·내일·모레는 받지 않는다 (예: 12-06 접수 → 12-09 부터).
+ *  - 상한(BOOKING_MAX_MONTHS): 오늘부터 3개월 (컨시어지·병원이 일정을 확정할 수 있는 범위, founder 요구).
  *
- * 클라이언트(예약 팝업·문의 폼)는 날짜 입력의 min/max 와 안내문에, 서버(/api/stay/request, /api/checkout/order,
- * 문의 폼 예약 모드)는 최종 검증에 같은 규칙을 쓴다. server-only 가드를 두지 않는다.
+ * 클라이언트(예약 팝업·코스 카드·문의 폼·AI 여행 플래너)는 날짜 입력의 min/max 와 안내문에, 서버
+ * (/api/stay/request, /api/checkout/order, 문의 폼 예약 모드, AI 상담 예약 초안, AI 여행 도움 요청)는 최종
+ * 검증에 같은 규칙을 쓴다. server-only 가드를 두지 않는다.
  */
+export const BOOKING_LEAD_DAYS = 3;
 export const BOOKING_MAX_MONTHS = 3;
 
 const pad2 = (n: number): string => (n < 10 ? `0${n}` : String(n));
@@ -17,10 +22,16 @@ function seoulYmdParts(now: Date): { y: number; m: number; d: number } {
 
 const toYmd = (d: Date): string => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
 
-/** { min: 오늘, max: 오늘+3개월 } — 둘 다 YYYY-MM-DD (서울 날짜 기준, 월말은 Date 규칙대로 넘김) */
+/** 서울 기준 오늘 YYYY-MM-DD */
+export function seoulTodayYmd(now: Date = new Date()): string {
+  const { y, m, d } = seoulYmdParts(now);
+  return toYmd(new Date(Date.UTC(y, m - 1, d)));
+}
+
+/** { min: 오늘+3일, max: 오늘+3개월 } — 둘 다 YYYY-MM-DD (서울 날짜 기준, 월말은 Date 규칙대로 넘김) */
 export function bookingWindow(now: Date = new Date()): { min: string; max: string } {
   const { y, m, d } = seoulYmdParts(now);
-  const min = new Date(Date.UTC(y, m - 1, d));
+  const min = new Date(Date.UTC(y, m - 1, d + BOOKING_LEAD_DAYS));
   const max = new Date(Date.UTC(y, m - 1 + BOOKING_MAX_MONTHS, d));
   return { min: toYmd(min), max: toYmd(max) };
 }

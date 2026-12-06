@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { PublicLocale } from '@/lib/i18n/locales';
 import type { Dictionary } from '@/lib/i18n/dictionaries/kr';
 import StayInquiryButton, { type StaySummary, type StayVariant } from './stay-inquiry-modal';
+import { bookingWindow } from '@/lib/booking/window';
 
 const MAX_GUESTS = 6;
 
@@ -25,14 +26,6 @@ export type CourseBookingLabels = {
   total: string;
   rating: string;
 };
-
-function pad2(n: number): string {
-  return n < 10 ? '0' + n : String(n);
-}
-
-function toYmd(d: Date): string {
-  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-}
 
 export default function CourseBookingCard({
   bcp47,
@@ -71,10 +64,10 @@ export default function CourseBookingCard({
   const [minDate, setMinDate] = useState('');
   const [maxDate, setMaxDate] = useState('');
   useEffect(() => {
-    setMinDate(toYmd(new Date()));
-    const limit = new Date();
-    limit.setMonth(limit.getMonth() + 3); // 예약 상한 — 오늘 + 3개월
-    setMaxDate(toYmd(limit));
+    // 예약 가능 기간(오늘+3일 ~ 오늘+3개월, 서울 기준) — 서버 /api/stay/request 검증과 같은 규칙
+    const w = bookingWindow();
+    setMinDate(w.min);
+    setMaxDate(w.max);
   }, []);
 
   const nights = Math.max(1, durationDays - 1);

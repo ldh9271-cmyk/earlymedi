@@ -3,7 +3,7 @@
  * 실제 예약 요청 생성은 /api/ai/chat/booking (회원 확인 후 기존 문의 폼 액션 재사용).
  */
 import { z } from 'zod';
-import { isWithinBookingWindow } from '@/lib/booking/window';
+import { bookingWindow, isWithinBookingWindow, seoulTodayYmd } from '@/lib/booking/window';
 import { checkVisitSlot, type SlotIssue } from '@/lib/booking/visit-slot';
 import type { WeeklyHours } from '@/lib/hours/status';
 
@@ -59,7 +59,9 @@ export function resolveBookingDraft(raw: unknown, ctx: { clinics: ClinicRef[]; h
   if (!clinic) return null;
   const now = ctx.now ?? new Date();
   const issues: BookingIssue[] = [];
-  if (!isWithinBookingWindow(d.visitYmd, now)) issues.push('window');
+  // 오늘보다 앞선 날짜는 '지난 날짜', 오늘~모레(3일 이내)와 3개월 밖은 '예약 가능 기간 밖'
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d.visitYmd) && d.visitYmd < seoulTodayYmd(now)) issues.push('past');
+  else if (!isWithinBookingWindow(d.visitYmd, now)) issues.push('window');
   else {
     const slot = checkVisitSlot(clinic.hours, d.visitYmd, d.visitTime, ctx.holidays ?? new Set(), now);
     if (slot) issues.push(slot);
@@ -92,6 +94,8 @@ export function findSentInvoiceNo(messages: Array<{ role: string; content: strin
 /** 시스템 프롬프트의 BOOKING 절 — 예약 의도가 있을 때만 넣는다 */
 export function bookingPrompt(opts: { todayYmd: string; member: boolean; profile: MemberProfile | null; sentInvoiceNo?: string | null }): string {
   const weekday = WEEKDAY[new Date(`${opts.todayYmd}T00:00:00Z`).getUTCDay()] ?? '';
+  // 12:00 KST 로 잡아 서울 날짜가 todayYmd 와 같게 — 예약 가능 기간(오늘+3일 ~ 오늘+3개월)
+  const win = bookingWindow(new Date(`${opts.todayYmd}T03:00:00Z`));
   const p = opts.profile;
   const profileLines = p
     ? Object.entries({ name: p.name, gender: p.gender, countryCode: p.countryCode, phone: p.phone, messenger: p.messengerType && p.messengerId ? `${p.messengerType} ${p.messengerId}` : null, email: p.email, birthDate: p.birthDate })
@@ -106,7 +110,7 @@ export function bookingPrompt(opts: { todayYmd: string; member: boolean; profile
 - Only if they want a DIFFERENT visit (another clinic or a separate appointment) start a new request following the collection rules and the <booking> block format.`;
   }
   return `BOOKING (clinic visit request) — the user wants to reserve a clinic visit. Today in Korea: ${opts.todayYmd} (${weekday}).
-- Collect what is still missing, one or two items per turn, conversationally (never dump a long form): the clinic (one from DATA — if several fit, ask which), preferred date (within 3 months from today, Korea time) and time (24-hour) that fits that clinic's 진료시간 in DATA (avoid closed days, lunch and holidays; if the wish conflicts, propose the nearest option), full name, gender (female/male/other), nationality as a 2-letter country code, phone with country code, messenger app (${MESSENGERS.join(', ')}) and ID, date of birth, email (optional), and a one-line note of what they want (memo).
+- Collect what is still missing, one or two items per turn, conversationally (never dump a long form): the clinic (one from DATA — if several fit, ask which), preferred date (Korea time; bookable only from ${win.min} — at least 3 days after today, so today, tomorrow and the day after are not available — up to ${win.max}; if they ask for an earlier date, say politely that clinics need 3 days to confirm and offer ${win.min} or later) and time (24-hour) that fits that clinic's 진료시간 in DATA (avoid closed days, lunch and holidays; if the wish conflicts, propose the nearest option), full name, gender (female/male/other), nationality as a 2-letter country code, phone with country code, messenger app (${MESSENGERS.join(', ')}) and ID, date of birth, email (optional), and a one-line note of what they want (memo).
 - Reuse anything already given anywhere in the conversation${p ? ' or in MEMBER PROFILE' : ''}; never ask twice. Resolve relative dates ("next Tuesday", "来週の火曜日") to an exact date and say it back.
 - If countryCode is not KR, also ask for the passport number (clinics need it to register international patients; letters and digits exactly as printed in the passport, no spaces). Korean nationals (KR): do not ask, leave passportNo empty.
 ${p ? `- MEMBER PROFILE (logged-in user — use these unless the user says they differ): ${profileLines || '(empty)'}\n` : opts.member ? '' : '- The user is not signed in. Collect the details anyway; the card will ask them to sign in before sending (their draft is kept).\n'}- STATUS LINE: start every booking-related reply with one short line that states the current state in the user's language, so the user is never unsure. Exactly one of: (a) "collecting — still needed: <items>" while anything is missing; (b) "NOT sent yet — press the send button on the card below to submit" when the card is shown; (c) only after a ✅ receipt line exists: "sent — waiting for the clinic". Never say or imply that the visit is booked, reserved, confirmed or "almost done".

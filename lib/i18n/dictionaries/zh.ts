@@ -92,7 +92,7 @@ const zh: Dictionary = {
         edit: '需要修改？直接在聊天中告诉我，卡片会重新生成。',
         restored: '这是您登录前填写的预约申请，请确认后发送。',
         error: '申请发送失败，请稍后再试。',
-        warnWindow: '只能预约从今天起3个月内的日期，请重新提供日期。',
+        warnWindow: '只能预约今天起3天后至3个月内的日期，请重新提供日期。',
         warnPast: '该时间已过，请提供其他时间。',
         warnClosed: '当天医院可能休诊。发送后医院会另行安排可行日期。',
         warnHours: '该时间可能在门诊时间之外。发送后医院会另行安排可行时间。',
@@ -1270,7 +1270,7 @@ const zh: Dictionary = {
     stay: {
       loginRequired: '仅会员可预订，请先注册或登录。',
       loginCta: '注册 / 登录',
-      dateRange: '仅可预订自今日起 3 个月内的日期。',
+      dateRange: '仅可预订自今日起 3 天后至 3 个月内的日期。',
       tripDate: "出发日期",
       period: "天数",
       payTitle: "预订 · 付款",

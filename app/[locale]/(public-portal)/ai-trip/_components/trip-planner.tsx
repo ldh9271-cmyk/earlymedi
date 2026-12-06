@@ -10,6 +10,7 @@ import type { PublicLocale } from '@/lib/i18n/locales';
 import type { Dictionary } from '@/lib/i18n/dictionaries/kr';
 import { mdToHtml } from '@/lib/ai/md-lite';
 import { openTossPayment } from '@/lib/payments/toss-client';
+import { bookingWindow } from '@/lib/booking/window';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 type SendState = { phase: 'idle' | 'sending' | 'sent' | 'failed'; email?: string };
@@ -177,6 +178,9 @@ function Workflow({ locale, t, planId, status, plan, userEmail, tossEnabled }: {
 }): JSX.Element {
   const [phase, setPhase] = useState<'idle' | 'confirmed' | 'helpForm' | 'busy'>('idle');
   const [form, setForm] = useState({ name: '', phone: '', messenger: '', startYmd: '' });
+  // 출발 희망일 — 예약 가능 기간(오늘+3일 ~ 오늘+3개월, 서울 기준). hydration 어긋남을 피해 mount 후 계산
+  const [win, setWin] = useState({ min: '', max: '' });
+  useEffect(() => { setWin(bookingWindow()); }, []);
   const [err, setErr] = useState<string | null>(null);
   const [showQr, setShowQr] = useState(false);
   const [reported, setReported] = useState(false);
@@ -297,7 +301,7 @@ function Workflow({ locale, t, planId, status, plan, userEmail, tossEnabled }: {
           <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={t.fieldPhone} style={inputStyle} />
           <input value={form.messenger} onChange={(e) => setForm({ ...form, messenger: e.target.value })} placeholder={t.fieldMessenger} style={inputStyle} />
           <label style={{ fontSize: 12, color: '#6a6a6a' }}>{t.fieldStart}
-            <input type="date" value={form.startYmd} onChange={(e) => setForm({ ...form, startYmd: e.target.value })} style={{ ...inputStyle, marginTop: 4 }} />
+            <input type="date" value={form.startYmd} min={win.min || undefined} max={win.max || undefined} onChange={(e) => { let v = e.target.value; if (v && win.min && v < win.min) v = win.min; if (v && win.max && v > win.max) v = win.max; setForm({ ...form, startYmd: v }); }} style={{ ...inputStyle, marginTop: 4 }} />
           </label>
         </div>
         {err ? <p style={{ fontSize: 12, color: '#dc2626', margin: '8px 0 0' }}>{err}</p> : null}
