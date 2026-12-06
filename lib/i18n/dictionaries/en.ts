@@ -95,7 +95,7 @@ const en: Dictionary = {
         edit: 'Want to change something? Just tell the chat and the card will be rebuilt.',
         restored: 'Here is the visit request you drafted before signing in. Check it and send.',
         error: 'Could not send the request. Please try again shortly.',
-        warnWindow: 'Bookings must be at least 3 days from today and within 3 months. Please give another date.',
+        warnWindow: 'Bookings can be made from the day after tomorrow, up to 3 months ahead. Please give another date.',
         warnPast: 'That time has already passed. Please give another date and time.',
         warnClosed: 'The clinic may be closed that day. If you send it, the clinic will propose an available day.',
         warnHours: 'That time may be outside clinic hours. If you send it, the clinic will propose an available time.',
@@ -1273,7 +1273,7 @@ const en: Dictionary = {
     stay: {
       loginRequired: 'Bookings are for members only. Please sign up or sign in to continue.',
       loginCta: 'Sign up / Sign in',
-      dateRange: 'Bookings must be at least 3 days from today and within 3 months.',
+      dateRange: 'Bookings can be made from the day after tomorrow, up to 3 months ahead.',
       tripDate: "Trip start date",
       period: "Length",
       payTitle: "Book & pay",

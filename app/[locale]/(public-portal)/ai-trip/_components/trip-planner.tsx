@@ -178,7 +178,7 @@ function Workflow({ locale, t, planId, status, plan, userEmail, tossEnabled }: {
 }): JSX.Element {
   const [phase, setPhase] = useState<'idle' | 'confirmed' | 'helpForm' | 'busy'>('idle');
   const [form, setForm] = useState({ name: '', phone: '', messenger: '', startYmd: '' });
-  // 출발 희망일 — 예약 가능 기간(오늘+3일 ~ 오늘+3개월, 서울 기준). hydration 어긋남을 피해 mount 후 계산
+  // 출발 희망일 — 예약 가능 기간(오늘 포함 3일째 ~ 오늘+3개월, 서울 기준). hydration 어긋남을 피해 mount 후 계산
   const [win, setWin] = useState({ min: '', max: '' });
   useEffect(() => { setWin(bookingWindow()); }, []);
   const [err, setErr] = useState<string | null>(null);

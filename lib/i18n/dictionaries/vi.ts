@@ -95,7 +95,7 @@ const vi: Dictionary = {
         edit: 'Muốn thay đổi? Hãy nói trong khung chat, thẻ sẽ được tạo lại.',
         restored: 'Đây là yêu cầu đặt lịch bạn đã soạn trước khi đăng nhập. Hãy kiểm tra và gửi.',
         error: 'Không gửi được yêu cầu. Vui lòng thử lại sau.',
-        warnWindow: 'Chỉ đặt được từ 3 ngày sau hôm nay đến trong vòng 3 tháng. Vui lòng chọn ngày khác.',
+        warnWindow: 'Chỉ đặt được từ ngày kia đến trong vòng 3 tháng. Vui lòng chọn ngày khác.',
         warnPast: 'Thời gian này đã qua. Vui lòng chọn ngày giờ khác.',
         warnClosed: 'Ngày đó phòng khám có thể nghỉ. Nếu gửi, phòng khám sẽ đề xuất ngày phù hợp.',
         warnHours: 'Thời gian này có thể ngoài giờ khám. Nếu gửi, phòng khám sẽ đề xuất giờ phù hợp.',
@@ -1273,7 +1273,7 @@ const vi: Dictionary = {
     stay: {
       loginRequired: 'Chỉ thành viên mới đặt được. Vui lòng đăng ký hoặc đăng nhập.',
       loginCta: 'Đăng ký / Đăng nhập',
-      dateRange: 'Chỉ có thể đặt từ 3 ngày sau hôm nay đến trong vòng 3 tháng.',
+      dateRange: 'Chỉ có thể đặt từ ngày kia đến trong vòng 3 tháng.',
       tripDate: "Ngày bắt đầu chuyến đi",
       period: "Số ngày",
       payTitle: "Đặt chỗ · Thanh toán",

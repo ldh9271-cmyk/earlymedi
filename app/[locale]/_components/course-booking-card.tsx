@@ -64,7 +64,7 @@ export default function CourseBookingCard({
   const [minDate, setMinDate] = useState('');
   const [maxDate, setMaxDate] = useState('');
   useEffect(() => {
-    // 예약 가능 기간(오늘+3일 ~ 오늘+3개월, 서울 기준) — 서버 /api/stay/request 검증과 같은 규칙
+    // 예약 가능 기간(오늘 포함 3일째 ~ 오늘+3개월, 서울 기준) — 서버 /api/stay/request 검증과 같은 규칙
     const w = bookingWindow();
     setMinDate(w.min);
     setMaxDate(w.max);

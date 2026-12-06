@@ -127,9 +127,9 @@ export async function submitPublicInquiryAction(
     try { const { data: auth } = await createSupabaseServerClient().auth.getUser(); uid = auth.user?.id ?? null; } catch { uid = null; }
     if (!uid) return { ok: false, error: '예약은 회원만 할 수 있습니다. 가입 또는 로그인 후 이용해 주세요. Bookings are for members only — please sign up or sign in.' };
   }
-  // 예약 가능 기간: 오늘 + 3일 ~ 오늘 + 3개월 (lib/booking/window) — 예약 팝업·주문 API 와 같은 규칙
+  // 예약 가능 기간: 오늘 포함 3일째 ~ 오늘 + 3개월 (lib/booking/window) — 예약 팝업·주문 API 와 같은 규칙
   if (input.visitYmd && !isWithinBookingWindow(input.visitYmd)) {
-    return { ok: false, error: '예약은 오늘로부터 3일 이후부터 3개월 이내 날짜만 가능합니다. Bookings must be at least 3 days from today and within 3 months.' };
+    return { ok: false, error: '예약은 모레(오늘 포함 3일째)부터 3개월 이내 날짜만 가능합니다. Bookings can be made from the day after tomorrow, up to 3 months ahead.' };
   }
 
   // 1. Decide which agency receives this inquiry.

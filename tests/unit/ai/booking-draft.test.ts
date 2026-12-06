@@ -38,13 +38,13 @@ describe('resolveBookingDraft', () => {
     expect(resolveBookingDraft({ ...base, hospital: '없는병원' }, { clinics: [CLINIC], now: NOW })).toBeNull();
     expect(resolveBookingDraft({ ...base, phone: '' }, { clinics: [CLINIC], now: NOW })).toBeNull();
   });
-  it('3일 이내·3개월 밖·지난 날짜는 하드 경고, 휴진·점심·시간 밖은 안내 경고', () => {
+  it('당일·내일·3개월 밖·지난 날짜는 하드 경고, 휴진·점심·시간 밖은 안내 경고', () => {
     expect(resolveBookingDraft({ ...base, visitYmd: '2027-03-01' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['window']);
     expect(resolveBookingDraft({ ...base, visitYmd: '2026-10-20', visitTime: '10:30' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['past']);
-    // 당일·내일·모레는 받지 않는다 (2026-12-06 규칙: 오늘 + 3일부터)
+    // 당일·내일은 받지 않는다 (2026-12-06 규칙: 오늘 포함 3일째부터)
     expect(resolveBookingDraft({ ...base, visitYmd: '2026-10-21', visitTime: '15:00' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['window']);
-    expect(resolveBookingDraft({ ...base, visitYmd: '2026-10-23', visitTime: '15:00' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['window']);
-    expect(resolveBookingDraft({ ...base, visitYmd: '2026-10-24', visitTime: '11:00' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual([]); // 토 10~15시
+    expect(resolveBookingDraft({ ...base, visitYmd: '2026-10-22', visitTime: '15:00' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['window']);
+    expect(resolveBookingDraft({ ...base, visitYmd: '2026-10-23', visitTime: '15:00' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual([]); // 금 10~19시
     expect(resolveBookingDraft({ ...base, visitYmd: '2026-10-25' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['closed_day']); // 일요일
     expect(resolveBookingDraft({ ...base, visitTime: '13:20' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['lunch']);
     expect(resolveBookingDraft({ ...base, visitTime: '19:30' }, { clinics: [CLINIC], now: NOW })?.issues).toEqual(['after_close']);
