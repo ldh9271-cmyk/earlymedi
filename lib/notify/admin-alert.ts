@@ -1,12 +1,13 @@
 /**
  * 운영자 텔레그램 알림.
  *
- * 결제·주문 이벤트를 관리자 개인 텔레그램으로 보낸다. 인박스용
+ * 결제·주문·문의 이벤트를 운영자 텔레그램으로 보낸다. 인박스용
  * 조직별 텔레그램 채널(lib/channels/telegram-adapter)과는 별개로,
- * 환경 변수 두 개만으로 동작하는 전역 알림이다:
+ * 환경 변수만으로 동작하는 전역 알림이다:
  *
- *   TELEGRAM_BOT_TOKEN     @BotFather 로 만든 봇 토큰
- *   TELEGRAM_ADMIN_CHAT_ID 알림 받을 chat id (쉼표로 여러 명 가능)
+ *   TELEGRAM_BOT_TOKEN      @BotFather 로 만든 봇 토큰
+ *   TELEGRAM_ADMIN_GROUP_ID 알림 받을 그룹 chat id (음수, 쉼표로 복수). 있으면 그룹으로 보낸다.
+ *   TELEGRAM_ADMIN_CHAT_ID  개인 chat id (쉼표로 복수). 그룹이 없거나 그룹 발송이 실패했을 때 받는다.
  *
  * 미설정이면 조용히 아무것도 하지 않는다 — 알림 실패가 결제 흐름을
  * 막아서는 안 되므로 호출부는 항상 .catch(() => {}) 로 감싼다.
@@ -17,6 +18,7 @@
  */
 
 const API = 'https://api.telegram.org';
+const SEND_TIMEOUT_MS = 8000;
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -26,35 +28,65 @@ function won(n: number): string {
   return `₩${n.toLocaleString('ko-KR')}`;
 }
 
-/** HTML 모드 텔레그램 메시지 발송. 수신자별 성공 여부와 무관하게 계속 보낸다. */
-export async function sendAdminTelegram(html: string): Promise<boolean> {
-  if (process.env.VITEST) return false; // 통합 테스트가 실데이터로 돌 때 오발송 방지
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatIds = (process.env.TELEGRAM_ADMIN_CHAT_ID ?? '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-  if (!token || chatIds.length === 0) return false;
+function idList(v: string | undefined): string[] {
+  return (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+}
 
-  let anyOk = false;
-  for (const chatId of chatIds) {
+/**
+ * 한 대화로 발송. 일반 그룹이 슈퍼그룹으로 바뀌면 chat id 도 바뀌는데, 텔레그램이 오류와 함께 새 id 를
+ * 알려 주므로 그 id 로 한 번 더 보낸다 (안 그러면 그때부터 알림이 조용히 끊긴다).
+ */
+async function postTelegram(token: string, chatId: string, html: string, fetchFn: typeof fetch): Promise<boolean> {
+  let target = chatId;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const res = await fetch(`${API}/bot${token}/sendMessage`, {
+      const res = await fetchFn(`${API}/bot${token}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: html,
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-        }),
+        body: JSON.stringify({ chat_id: target, text: html, parse_mode: 'HTML', disable_web_page_preview: true }),
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       });
-      anyOk = anyOk || res.ok;
-    } catch {
-      /* 다음 수신자 계속 */
+      if (res.ok) return true;
+      const err = (await res.json().catch(() => null)) as { description?: string; parameters?: { migrate_to_chat_id?: number } } | null;
+      const moved = err?.parameters?.migrate_to_chat_id;
+      console.warn(`[telegram] 발송 실패 ${res.status} ${err?.description ?? ''}${moved ? ` — 새 그룹 id ${moved}, 환경 변수를 바꿔 주세요` : ''}`);
+      if (!moved) return false;
+      target = String(moved);
+    } catch (e) {
+      // 요청 주소에 토큰이 들어 있어 오류 본문은 남기지 않는다
+      console.warn(`[telegram] 발송 실패 ${e instanceof Error ? e.name : 'unknown'}`);
+      return false;
     }
   }
-  return anyOk;
+  return false;
+}
+
+/** 그룹 우선 발송. 그룹이 하나도 받지 못하면 개인 대화로 보내 알림이 사라지지 않게 한다. */
+export async function deliverAdminTelegram(
+  html: string,
+  to: { token: string; groupIds: string[]; personalIds: string[] },
+  fetchFn: typeof fetch = fetch,
+): Promise<boolean> {
+  const sendAll = async (ids: string[], text: string): Promise<boolean> => {
+    let anyOk = false;
+    for (const id of ids) anyOk = (await postTelegram(to.token, id, text, fetchFn)) || anyOk;
+    return anyOk;
+  };
+  if (to.groupIds.length === 0) return sendAll(to.personalIds, html);
+  if (await sendAll(to.groupIds, html)) return true;
+  return sendAll(to.personalIds, `⚠️ 그룹 발송 실패 — 개인 대화로 보냅니다\n${html}`);
+}
+
+/** HTML 모드 운영자 텔레그램 발송. */
+export async function sendAdminTelegram(html: string): Promise<boolean> {
+  if (process.env.VITEST) return false; // 통합 테스트가 실데이터로 돌 때 오발송 방지
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) return false;
+  return deliverAdminTelegram(html, {
+    token,
+    groupIds: idList(process.env.TELEGRAM_ADMIN_GROUP_ID),
+    personalIds: idList(process.env.TELEGRAM_ADMIN_CHAT_ID),
+  });
 }
 
 /** 공개 포털 1:1 문의 접수 알림 — 문의 DB에 저장되는 정보 그대로 전달. */
