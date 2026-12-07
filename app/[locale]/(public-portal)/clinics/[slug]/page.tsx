@@ -18,6 +18,7 @@ import { OG_IMAGE_META } from '@/lib/seo/og-image';
 import { normalizeWeeklyHours, seoulParts, type HoursException, type WeeklyHours } from '@/lib/hours/status';
 import { upcomingExceptions } from '@/lib/hours/exceptions';
 import { LOCALE_TO_BCP47 } from '@/lib/i18n/locales';
+import { HOSPITAL_CAT_TO_DEPT } from '@/lib/certified';
 
 export const dynamic = 'force-dynamic';
 
@@ -340,7 +341,7 @@ export default async function ClinicDetailPage({
         {address.city ? <span>{localizeKoLabel(address.city, params.locale)} · {row.countryCode}</span> : null}
         {cats.length > 0 ? (
           <span>
-            · {cats.slice(0, 3).map((c) => (dict.clinicsPage.categories as Record<string, string>)[c] || c).join(' · ')}
+            · {cats.slice(0, 3).map((c) => categoryOrDeptLabel(c, dict.clinicsPage)).join(' · ')}
           </span>
         ) : null}
       </div>
@@ -570,6 +571,17 @@ export default async function ClinicDetailPage({
 // ─── 구조화 상세 섹션 (2026-07-26) ─────────────────────────────────
 // hospitals.details 에 담긴 병원 홈페이지 기반 정보를 카드형으로 렌더.
 // 값이 없는 블록은 통째로 생략해 빈 제목이 남지 않게 한다.
+/**
+ * 병원 주 카테고리 → 화면 라벨. 카드 카테고리 사전(categories)에 없는 키(orthopedic · cardiology 등)는
+ * 전국 병원 찾기의 진료과 사전(depts)으로 대신한다 — 원래는 'orthopedic' 같은 내부 키가 그대로 보였다.
+ */
+function categoryOrDeptLabel(c: string, t: Dictionary['clinicsPage']): string {
+  const cat = (t.categories as Record<string, string>)[c];
+  if (cat) return cat;
+  const dept = HOSPITAL_CAT_TO_DEPT[c]?.[0];
+  return (dept && (t.depts as Record<string, string>)[dept]) || c;
+}
+
 type ClinicDetails = {
   tagline?: string;
   phone?: string;
