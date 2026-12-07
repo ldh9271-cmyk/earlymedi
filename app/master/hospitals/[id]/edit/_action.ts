@@ -16,8 +16,9 @@ import {
   deleteHospitalImageByUrl,
 } from '@/lib/storage/hospital-images';
 
-type Locale = 'kr' | 'en' | 'zh' | 'ja';
-const LOCALES: readonly Locale[] = ['kr', 'en', 'zh', 'ja'] as const;
+// 2026-12-07: 공개 사이트 6개 언어와 맞춤(러시아어 · 베트남어 추가) — 전에는 ru/vi 를 고르면 KR 탭으로 떨어졌다
+type Locale = 'kr' | 'en' | 'zh' | 'ja' | 'ru' | 'vi';
+const LOCALES: readonly Locale[] = ['kr', 'en', 'zh', 'ja', 'ru', 'vi'] as const;
 
 function parseLocale(raw: unknown): Locale {
   return typeof raw === 'string' && (LOCALES as readonly string[]).includes(raw)

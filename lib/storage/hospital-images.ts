@@ -30,7 +30,7 @@ export async function uploadHospitalImage({
   // Optional locale scope. When set, images are stored under a
   // per-locale prefix so KR vs ZH variants don't collide. When
   // omitted (legacy callers), the path is unchanged.
-  locale?: 'kr' | 'en' | 'zh' | 'ja';
+  locale?: 'kr' | 'en' | 'zh' | 'ja' | 'ru' | 'vi';
 }): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
   if (!file || file.size === 0) return { ok: false, error: 'empty_file' };
   if (file.size > 10 * 1024 * 1024) return { ok: false, error: 'file_too_large_10mb' };

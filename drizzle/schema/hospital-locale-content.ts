@@ -44,7 +44,7 @@ export const hospitalLocaleContent = pgTable(
     hospitalId: uuid('hospital_id')
       .notNull()
       .references(() => hospitals.id, { onDelete: 'cascade' }),
-    // 'kr' | 'en' | 'zh' | 'ja' — validated at app layer + SQL CHECK
+    // 'kr' | 'en' | 'zh' | 'ja' | 'ru' | 'vi' — validated at app layer + SQL CHECK
     locale: text('locale').notNull(),
     // Localized display name. Optional — if null, public page uses
     // hospitals.name. Useful for clinics whose Korean legal name

@@ -32,14 +32,17 @@ import { linkHospitalOrgAction } from '../../../_actions/org-approval';
 export const metadata = { title: '병원 다국어 콘텐츠 편집 · 마스터' };
 export const dynamic = 'force-dynamic';
 
-type Locale = 'kr' | 'en' | 'zh' | 'ja';
-const LOCALES: readonly Locale[] = ['kr', 'en', 'zh', 'ja'] as const;
+// 2026-12-07: 공개 사이트 6개 언어와 맞춤(러시아어 · 베트남어 추가) — 전에는 ru/vi 를 고르면 KR 탭으로 떨어졌다
+type Locale = 'kr' | 'en' | 'zh' | 'ja' | 'ru' | 'vi';
+const LOCALES: readonly Locale[] = ['kr', 'en', 'zh', 'ja', 'ru', 'vi'] as const;
 
 const LOCALE_LABELS: Record<Locale, { full: string; short: string; flag: string; portalPath: string }> = {
   kr: { full: '한국어', short: 'KR', flag: '🇰🇷', portalPath: 'kr' },
   en: { full: 'English', short: 'EN', flag: '🇺🇸', portalPath: 'en' },
   zh: { full: '中文', short: 'ZH', flag: '🇨🇳', portalPath: 'zh' },
   ja: { full: '日本語', short: 'JA', flag: '🇯🇵', portalPath: 'ja' },
+  ru: { full: 'Русский', short: 'RU', flag: '🇷🇺', portalPath: 'ru' },
+  vi: { full: 'Tiếng Việt', short: 'VI', flag: '🇻🇳', portalPath: 'vi' },
 };
 
 function parseLocale(raw?: string): Locale {
