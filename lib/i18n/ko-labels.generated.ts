@@ -465,6 +465,13 @@ export const KO_LABELS = {
     "ru": "Обслуживание на 6 языках · Партнер медицинского туризма Каннама",
     "vi": "Hỗ trợ 6 ngôn ngữ · Đối tác du lịch y tế Gangnam-gu"
   },
+  "7호선 · 수인분당선 강남구청역 4번 출구에서 약 327m (학동로63길)": {
+    "en": "About 327 m from Exit 4, Gangnam-gu Office Station (Line 7 · Suin-Bundang Line), on Hakdong-ro 63-gil",
+    "zh": "7号线 · 水仁盆唐线 江南区厅站4号出口约327米（鹤洞路63街）",
+    "ja": "7号線・水仁盆唐線 江南区庁駅4番出口から約327m（鶴洞路63キル）",
+    "ru": "Около 327 м от выхода 4 станции Gangnam-gu Office (линия 7 · линия Суин-Пундан), улица Хакдон-ро 63-гиль",
+    "vi": "Cách lối ra số 4 ga Gangnam-gu Office (tuyến 7 · tuyến Suin-Bundang) khoảng 327 m, đường Hakdong-ro 63-gil"
+  },
   "7호선 논현역 2번 출구 도보 1분": {
     "en": "Line 7 Nonhyeon Stn Exit 2 (1-min walk)",
     "zh": "7号线论岘站2号出口步行1分钟",
@@ -569,6 +576,13 @@ export const KO_LABELS = {
     "ja": "BTS・TWICEスタイリング",
     "ru": "Стиль BTS·TWICE",
     "vi": "Tạo kiểu BTS·TWICE"
+  },
+  "C-arm · 초음파 유도 시술": {
+    "en": "C-arm and ultrasound-guided procedures",
+    "zh": "C-arm · 超声引导下治疗",
+    "ja": "C-arm・超音波ガイド下施術",
+    "ru": "Процедуры под контролем C-arm и УЗИ",
+    "vi": "Thủ thuật dưới hướng dẫn C-arm · siêu âm"
   },
   "CEO 프로필 전문": {
     "en": "Executive & CEO Profiles",
@@ -1087,6 +1101,13 @@ export const KO_LABELS = {
     "ja": "Vレーザー(ジェネシス)",
     "ru": "V-лазер (Genesis)",
     "vi": "Laser V (Genesis)"
+  },
+  "X-ray · 초음파 영상 검사": {
+    "en": "X-ray and ultrasound imaging",
+    "zh": "X光 · 超声影像检查",
+    "ja": "X線・超音波画像検査",
+    "ru": "Рентген и УЗИ",
+    "vi": "Chụp X-quang · siêu âm"
   },
   "ZEISS 비쥬맥스 스마일 장비": {
     "en": "ZEISS VisuMax SMILE Laser",
@@ -1900,6 +1921,13 @@ export const KO_LABELS = {
     "ru": "Консультация по результатам",
     "vi": "Tư vấn kết quả"
   },
+  "경막외 신경차단술": {
+    "en": "Epidural nerve block",
+    "zh": "硬膜外神经阻滞",
+    "ja": "硬膜外神経ブロック",
+    "ru": "Эпидуральная блокада",
+    "vi": "Phong bế thần kinh ngoài màng cứng"
+  },
   "경추": {
     "en": "Cervical Spine",
     "zh": "颈椎",
@@ -2011,6 +2039,20 @@ export const KO_LABELS = {
     "ja": "骨盤・体型",
     "ru": "Таз · Коррекция осанки",
     "vi": "Vùng chậu · Vóc dáng"
+  },
+  "골수 흡인 농축물 무릎 관절강내 주입 (BMAC)": {
+    "en": "Bone marrow aspirate concentrate (BMAC) knee injection",
+    "zh": "骨髓抽吸浓缩物膝关节腔内注入（BMAC）",
+    "ja": "骨髄吸引濃縮液（BMAC）の膝関節腔内注入",
+    "ru": "Введение концентрата аспирата костного мозга в полость коленного сустава (BMAC)",
+    "vi": "Tiêm dịch cô đặc tủy xương vào khoang khớp gối (BMAC)"
+  },
+  "골수 흡인 농축물(BMAC) 무릎 주사": {
+    "en": "BMAC knee injection (bone marrow aspirate concentrate)",
+    "zh": "骨髓抽吸浓缩物（BMAC）膝关节注射",
+    "ja": "骨髄吸引濃縮液（BMAC）膝注射",
+    "ru": "Инъекция BMAC в колено (концентрат аспирата костного мозга)",
+    "vi": "Tiêm gối BMAC (dịch cô đặc tủy xương)"
   },
   "공간척추교정": {
     "en": "Space Spine Correction",
@@ -3930,6 +3972,13 @@ export const KO_LABELS = {
     "ru": "Инъекция «Фарфоровая кожа»",
     "vi": "Tiêm da sứ"
   },
+  "독립된 1:1 상담 공간": {
+    "en": "Private one-to-one consultation room",
+    "zh": "独立的1对1咨询空间",
+    "ja": "独立した1対1の相談スペース",
+    "ru": "Отдельная комната для личной консультации",
+    "vi": "Phòng tư vấn riêng 1:1"
+  },
   "동안 특화": {
     "en": "Anti-Aging Specialist",
     "zh": "童颜特化",
@@ -4811,6 +4860,13 @@ export const KO_LABELS = {
     "ja": "慢性疾患管理",
     "ru": "Контроль хронических заболеваний",
     "vi": "Quản lý bệnh mãn tính"
+  },
+  "말초신경차단술": {
+    "en": "Peripheral nerve block",
+    "zh": "周围神经阻滞",
+    "ja": "末梢神経ブロック",
+    "ru": "Блокада периферического нерва",
+    "vi": "Phong bế thần kinh ngoại biên"
   },
   "망막": {
     "en": "Retina",
@@ -6485,6 +6541,13 @@ export const KO_LABELS = {
     "ru": "Ортопедический прием по зонам тела",
     "vi": "Khám chỉnh hình chuyên biệt theo vùng"
   },
+  "부위별 진료": {
+    "en": "Care by body area",
+    "zh": "按部位诊疗",
+    "ja": "部位別の診療",
+    "ru": "Лечение по областям",
+    "vi": "Điều trị theo vùng"
+  },
   "부유방 성형": {
     "en": "Accessory Breast Removal",
     "zh": "副乳切除",
@@ -6611,6 +6674,13 @@ export const KO_LABELS = {
     "ru": "Общая урология",
     "vi": "Tiết niệu tổng quát"
   },
+  "비뇨의학과": {
+    "en": "Urology",
+    "zh": "泌尿外科",
+    "ja": "泌尿器科",
+    "ru": "Урология",
+    "vi": "Tiết niệu"
+  },
   "비대칭 교정": {
     "en": "Asymmetry Correction",
     "zh": "不对称矫正",
@@ -6673,6 +6743,13 @@ export const KO_LABELS = {
     "ja": "非手術治療",
     "ru": "Безоперационное лечение",
     "vi": "Điều trị không phẫu thuật"
+  },
+  "비수술 통증 치료": {
+    "en": "Non-surgical pain care",
+    "zh": "非手术疼痛治疗",
+    "ja": "非手術の疼痛治療",
+    "ru": "Нехирургическое лечение боли",
+    "vi": "Điều trị đau không phẫu thuật"
   },
   "비수술·재활": {
     "en": "Non-Surgical & Rehab",
@@ -7213,6 +7290,13 @@ export const KO_LABELS = {
     "ru": "На ул. Хёрён-ро, Сочхо-дон",
     "vi": "Tọa lạc tại Hyoryeong-ro, Seocho-dong"
   },
+  "석회성 건염": {
+    "en": "Calcific tendinitis",
+    "zh": "钙化性肌腱炎",
+    "ja": "石灰沈着性腱板炎",
+    "ru": "Кальцифицирующий тендинит",
+    "vi": "Viêm gân vôi hóa"
+  },
   "선릉역 10번 출구 인근": {
     "en": "Near Seolleung Station Exit 10",
     "zh": "宣陵站 10号出口附近",
@@ -7366,6 +7450,13 @@ export const KO_LABELS = {
     "ja": "整形・皮膚・歯科ワンストップ",
     "ru": "Пластика, дерматология и стоматология One-Stop",
     "vi": "Phẫu thuật thẩm mỹ · Da liễu · Nha khoa One-stop"
+  },
+  "성형외과": {
+    "en": "Plastic surgery",
+    "zh": "整形外科",
+    "ja": "形成外科",
+    "ru": "Пластическая хирургия",
+    "vi": "Phẫu thuật thẩm mỹ"
   },
   "성형외과 + 클리닉(피부) + 치과 원스톱 메디컬 빌딩": {
     "en": "Plastic Surgery + Clinic (Derm) + Dental One-Stop Medical Building",
@@ -7625,6 +7716,13 @@ export const KO_LABELS = {
     "ja": "細胞・再生施術カウンセリング",
     "ru": "Консультация: клеточная регенерация",
     "vi": "Tư vấn trị liệu tế bào & tái tạo"
+  },
+  "세포에서 시작하는 관절 · 통증 치료": {
+    "en": "Joint and pain care that starts with cells",
+    "zh": "从细胞出发的关节 · 疼痛治疗",
+    "ja": "細胞から始める関節・痛みの治療",
+    "ru": "Лечение суставов и боли, которое начинается с клеток",
+    "vi": "Điều trị khớp và đau bắt đầu từ tế bào"
   },
   "세포처리시설 운영": {
     "en": "Operating Cell Processing Facility",
@@ -7898,6 +7996,20 @@ export const KO_LABELS = {
     "ja": "手・手指",
     "ru": "Кисти и пальцы рук",
     "vi": "Bàn tay · Ngón tay"
+  },
+  "손목 건초염 (드퀘르벵병)": {
+    "en": "Wrist tenosynovitis (De Quervain)",
+    "zh": "手腕腱鞘炎（德奎尔万病）",
+    "ja": "手首の腱鞘炎（ドケルバン病）",
+    "ru": "Теносиновит запястья (болезнь де Кервена)",
+    "vi": "Viêm bao gân cổ tay (De Quervain)"
+  },
+  "손목터널 증후군": {
+    "en": "Carpal tunnel syndrome",
+    "zh": "腕管综合征",
+    "ja": "手根管症候群",
+    "ru": "Синдром запястного канала",
+    "vi": "Hội chứng ống cổ tay"
   },
   "손병섭 원장": {
     "en": "Dr. Byung-seob Son",
@@ -8626,6 +8738,13 @@ export const KO_LABELS = {
     "ja": "神経ブロック麻酔",
     "ru": "Проводниковая анестезия",
     "vi": "Gây tê phong bế thần kinh"
+  },
+  "신경차단술": {
+    "en": "Nerve block",
+    "zh": "神经阻滞",
+    "ja": "神経ブロック",
+    "ru": "Блокада нерва",
+    "vi": "Phong bế thần kinh"
   },
   "신경치료": {
     "en": "Root Canal Treatment",
@@ -9922,12 +10041,26 @@ export const KO_LABELS = {
     "ru": "Партнерская программа",
     "vi": "Chương trình liên kết"
   },
+  "연골 주사": {
+    "en": "Cartilage (joint) injection",
+    "zh": "软骨注射",
+    "ja": "軟骨注射",
+    "ru": "Внутрисуставная инъекция",
+    "vi": "Tiêm khớp (sụn)"
+  },
   "연골 치료": {
     "en": "Cartilage Treatment",
     "zh": "软骨治疗",
     "ja": "軟骨治療",
     "ru": "Лечение хрящей",
     "vi": "Điều trị sụn"
+  },
+  "연골주사 (관절 주사)": {
+    "en": "Cartilage (hyaluronic acid) joint injection",
+    "zh": "软骨注射（关节注射）",
+    "ja": "軟骨注射（関節内注射）",
+    "ru": "Инъекция гиалуроновой кислоты в сустав",
+    "vi": "Tiêm sụn (tiêm khớp)"
   },
   "연세대학교 의과대학 부속 병원": {
     "en": "Yonsei Univ. College of Medicine Affiliated Hospital",
@@ -10566,6 +10699,13 @@ export const KO_LABELS = {
     "ru": "Прием иностранных пациентов",
     "vi": "Khám chữa bệnh cho người nước ngoài"
   },
+  "외국인 환자는 7개 언어로 상담할 수 있습니다. 병원 홈페이지에서 24시간 AI 상담과 진료시간 내 상담실장 실시간 번역 상담을 이용할 수 있습니다.": {
+    "en": "International patients can consult in seven languages. The clinic website offers 24-hour AI consultation and, during opening hours, live translated chat with a patient coordinator.",
+    "zh": "外国患者可使用7种语言咨询。在诊所官网可使用24小时AI咨询，以及诊疗时间内咨询室长的实时翻译咨询。",
+    "ja": "外国人患者さんは7か国語で相談できます。医院のホームページでは24時間のAI相談と、診療時間内の相談室長によるリアルタイム翻訳相談をご利用いただけます。",
+    "ru": "Иностранные пациенты могут получить консультацию на семи языках. На сайте клиники доступны круглосуточная ИИ-консультация и в часы работы — чат с координатором с переводом в реальном времени.",
+    "vi": "Bệnh nhân nước ngoài có thể được tư vấn bằng 7 ngôn ngữ. Trên trang web của phòng khám có tư vấn AI 24 giờ và, trong giờ làm việc, tư vấn trực tiếp có dịch thời gian thực với điều phối viên."
+  },
   "외국인 환자를 위한 시력교정·백내장 진료 안내 (강남서울밝은안과)": {
     "en": "Vision Correction & Cataract for Foreigners (Gangnam Seoul Bright Eye)",
     "zh": "外籍患者视力矫正·白内障诊疗指南 (江南首尔明亮眼科)",
@@ -10922,6 +11062,13 @@ export const KO_LABELS = {
     "ja": "月〜金 09:30〜17:30",
     "ru": "Пн-Пт 09:30~17:30",
     "vi": "T2~T6 09:30~17:30"
+  },
+  "월~금 09:30~19:00 · 토 09:30~16:00 (토요일 격주 휴진) · 점심시간 13:00~14:00 · 일요일 · 공휴일 휴진 (대체공휴일 진료)": {
+    "en": "Mon–Fri 09:30–19:00 · Sat 09:30–16:00 (closed every other Saturday) · Lunch 13:00–14:00 · Closed Sundays and public holidays (open on substitute holidays)",
+    "zh": "周一至周五 09:30~19:00 · 周六 09:30~16:00（隔周周六休诊）· 午休 13:00~14:00 · 周日及法定节假日休诊（补休日正常接诊）",
+    "ja": "月〜金 09:30〜19:00 · 土 09:30〜16:00（土曜は隔週休診）· 昼休み 13:00〜14:00 · 日曜・祝日休診（振替休日は診療）",
+    "ru": "Пн–Пт 09:30–19:00 · Сб 09:30–16:00 (через субботу выходной) · Обед 13:00–14:00 · Вс и праздники — выходной (в перенесённые выходные работаем)",
+    "vi": "Thứ 2–6 09:30–19:00 · Thứ 7 09:30–16:00 (nghỉ cách tuần thứ 7) · Nghỉ trưa 13:00–14:00 · Nghỉ Chủ nhật và ngày lễ (làm việc vào ngày nghỉ bù)"
   },
   "월~금 10:00~18:00 · 토요일 09:00~15:00 · 점심 13:00~14:00": {
     "en": "Mon-Fri 10:00~18:00 · Sat 09:00~15:00 · Lunch 13:00~14:00",
@@ -11623,6 +11770,20 @@ export const KO_LABELS = {
     "ru": "Искусственное оплодотворение",
     "vi": "Thụ tinh nhân tạo (IUI)"
   },
+  "인대 DNA 재생 치료 (PDRN 주사)": {
+    "en": "DNA (PDRN) injection therapy",
+    "zh": "韧带 DNA 再生治疗（PDRN 注射）",
+    "ja": "靭帯DNA再生治療（PDRN注射）",
+    "ru": "Инъекции ДНК (PDRN) для связок",
+    "vi": "Điều trị tái tạo dây chằng DNA (tiêm PDRN)"
+  },
+  "인대 프롤로 치료 (증식치료)": {
+    "en": "Prolotherapy (ligament proliferation therapy)",
+    "zh": "韧带增生疗法（Prolo）",
+    "ja": "靭帯プロロセラピー（増殖療法）",
+    "ru": "Пролотерапия связок",
+    "vi": "Liệu pháp Prolo dây chằng (tăng sinh)"
+  },
   "인도네시아어": {
     "en": "Indonesian",
     "zh": "印尼语",
@@ -11916,6 +12077,20 @@ export const KO_LABELS = {
     "ja": "歯周病·歯茎治療",
     "ru": "Лечение десен",
     "vi": "Điều trị nướu"
+  },
+  "자가지방 유래 SVF 무릎 관절강내 주사": {
+    "en": "Autologous adipose-derived SVF knee injection",
+    "zh": "自体脂肪来源 SVF 膝关节腔内注射",
+    "ja": "自家脂肪由来SVFの膝関節腔内注射",
+    "ru": "Внутрисуставная инъекция SVF из собственной жировой ткани в коленный сустав",
+    "vi": "Tiêm SVF từ mỡ tự thân vào khoang khớp gối"
+  },
+  "자가지방 유래 SVF 무릎 주사": {
+    "en": "Autologous adipose-derived SVF knee injection",
+    "zh": "自体脂肪来源 SVF 膝关节注射",
+    "ja": "自家脂肪由来SVF膝注射",
+    "ru": "Инъекция SVF из собственной жировой ткани в колено",
+    "vi": "Tiêm gối SVF từ mỡ tự thân"
   },
   "자가지방이식": {
     "en": "Autologous Fat Graft",
@@ -12505,6 +12680,20 @@ export const KO_LABELS = {
     "ru": "Ортопедия",
     "vi": "Chấn thương chỉnh hình"
   },
+  "정형외과 전문의 · 가톨릭대학교 의과대학(성모병원) 외래교수 · 경력: 가톨릭대학교 청주성모병원 정형외과 과장, 차의과학대학교 분당차병원 임상강사, 국립중앙의료원 정형외과 전임의 · 대한척추외과학회 이사 · 대한줄기세포학회 정회원": {
+    "en": "Board-certified orthopedic surgeon · Adjunct professor, Catholic University of Korea College of Medicine (St. Mary's Hospital) · Career: Chief of Orthopedics, Cheongju St. Mary's Hospital; Clinical instructor, CHA Bundang Medical Center; Fellow in Orthopedics, National Medical Center · Board member, Korean Society of Spine Surgery · Member, Korean Society for Stem Cell Research",
+    "zh": "骨科专科医生 · 韩国天主教大学医学院（圣母医院）外聘教授 · 经历：韩国天主教大学清州圣母医院骨科主任、CHA 医科大学盆唐 CHA 医院临床讲师、国立中央医疗院骨科专修医师（Fellow）· 大韩脊柱外科学会理事 · 大韩干细胞学会正式会员",
+    "ja": "整形外科専門医・カトリック大学医学部（聖母病院）外来教授・経歴：カトリック大学清州聖母病院 整形外科科長、CHA医科大学 盆唐CHA病院 臨床講師、国立中央医療院 整形外科フェロー・大韓脊椎外科学会 理事・大韓幹細胞学会 正会員",
+    "ru": "Врач-ортопед (сертифицированный специалист) · внештатный профессор Медицинского колледжа Католического университета Кореи (больница Святой Марии) · Опыт: заведующий ортопедией больницы Святой Марии в Чхонджу, клинический преподаватель CHA Bundang Medical Center, стажёр-ортопед Национального медицинского центра · член правления Корейского общества хирургии позвоночника · член Корейского общества исследования стволовых клеток",
+    "vi": "Bác sĩ chuyên khoa Chấn thương chỉnh hình · Giáo sư thỉnh giảng, Trường Y Đại học Công giáo Hàn Quốc (Bệnh viện St. Mary's) · Kinh nghiệm: Trưởng khoa Chỉnh hình Bệnh viện St. Mary's Cheongju; Giảng viên lâm sàng CHA Bundang Medical Center; Bác sĩ nội trú chuyên sâu Chỉnh hình, Trung tâm Y tế Quốc gia · Ủy viên Hội Phẫu thuật Cột sống Hàn Quốc · Hội viên Hội Nghiên cứu Tế bào gốc Hàn Quốc"
+  },
+  "정형외과 전문의 · 고시 무릎 줄기세포": {
+    "en": "Orthopedic specialist · Approved knee stem cell",
+    "zh": "骨科专科医生 · 告示膝关节干细胞",
+    "ja": "整形外科専門医・告示の膝幹細胞",
+    "ru": "Врач-ортопед · Утверждённые клетки для колена",
+    "vi": "Bác sĩ chỉnh hình · Tế bào gốc gối được công nhận"
+  },
   "정형외과 진료": {
     "en": "Orthopedic Care",
     "zh": "骨科诊疗",
@@ -12672,6 +12861,13 @@ export const KO_LABELS = {
     "ja": "足部・足首分野で韓国最高水準",
     "ru": "Высший уровень в Корее по уходу за стопой и лодыжкой",
     "vi": "Trình độ hàng đầu Hàn Quốc về bàn chân & cổ chân"
+  },
+  "족저 근막염": {
+    "en": "Plantar fasciitis",
+    "zh": "足底筋膜炎",
+    "ja": "足底腱膜炎",
+    "ru": "Подошвенный фасциит",
+    "vi": "Viêm cân gan chân"
   },
   "종일": {
     "en": "Full Day",
@@ -12925,6 +13121,20 @@ export const KO_LABELS = {
     "ru": "Лечение стволовыми клетками",
     "vi": "Điều trị bằng tế bào gốc"
   },
+  "줄기세포 치료 (신의료기술 고시 항목)": {
+    "en": "Stem cell treatment (approved new health technologies)",
+    "zh": "干细胞治疗（新医疗技术告示项目）",
+    "ja": "幹細胞治療（新医療技術の告示項目）",
+    "ru": "Лечение стволовыми клетками (утверждённые новые медицинские технологии)",
+    "vi": "Điều trị tế bào gốc (hạng mục công nghệ y tế mới được công nhận)"
+  },
+  "줄기세포 치료(BMAC · SVF)는 신의료기술로 고시된 무릎 골관절염 적응증 안에서만 시행하며, 적용 여부는 진찰과 영상 검사 후 의사가 결정합니다. 모든 시술은 통증 · 출혈 · 감염 등 부작용이 생길 수 있고, 효과와 회복 기간은 개인에 따라 다릅니다.": {
+    "en": "Stem cell treatment (BMAC · SVF) is performed only within the knee osteoarthritis indication approved as a new health technology, and suitability is decided by the doctor after an examination and imaging. Any procedure can cause side effects such as pain, bleeding or infection, and results and recovery time vary from person to person.",
+    "zh": "干细胞治疗（BMAC · SVF）仅在作为新医疗技术告示的膝关节骨关节炎适应证范围内实施，是否适用由医生在诊察和影像检查后决定。所有治疗都可能出现疼痛、出血、感染等副作用，效果与恢复时间因人而异。",
+    "ja": "幹細胞治療（BMAC・SVF）は、新医療技術として告示された変形性膝関節症の適応範囲内でのみ行い、適用の可否は診察と画像検査の後に医師が判断します。すべての施術には痛み・出血・感染などの副作用が起こる可能性があり、効果と回復期間には個人差があります。",
+    "ru": "Лечение стволовыми клетками (BMAC · SVF) проводится только в рамках показания «остеоартрит коленного сустава», утверждённого как новая медицинская технология; подходит ли оно, врач решает после осмотра и визуализирующих исследований. Любая процедура может вызвать побочные эффекты — боль, кровотечение, инфекцию; результат и срок восстановления индивидуальны.",
+    "vi": "Điều trị tế bào gốc (BMAC · SVF) chỉ được thực hiện trong chỉ định thoái hóa khớp gối đã được công nhận là công nghệ y tế mới, và việc có phù hợp hay không do bác sĩ quyết định sau khi khám và chụp chẩn đoán hình ảnh. Mọi thủ thuật đều có thể gây tác dụng phụ như đau, chảy máu, nhiễm trùng; hiệu quả và thời gian hồi phục khác nhau ở mỗi người."
+  },
   "줄기세포 프로그램": {
     "en": "Stem Cell Program",
     "zh": "干细胞疗程",
@@ -13036,6 +13246,13 @@ export const KO_LABELS = {
     "ja": "ジュベルック (スキン/ボリューム/オリジナル/アイ)",
     "ru": "Juvelook (Skin/Volume/Original/Eye)",
     "vi": "Juvelook (Skin/Volume/Original/Eye)"
+  },
+  "증식치료 (프롤로 · DNA)": {
+    "en": "Proliferation therapy (prolotherapy · DNA)",
+    "zh": "增生疗法（Prolo · DNA）",
+    "ja": "増殖療法（プロロ・DNA）",
+    "ru": "Пролиферативная терапия (пролотерапия · ДНК)",
+    "vi": "Liệu pháp tăng sinh (Prolo · DNA)"
   },
   "지르코니아": {
     "en": "Zirconia",
@@ -13254,6 +13471,13 @@ export const KO_LABELS = {
     "ru": "Междисциплинарное взаимодействие",
     "vi": "Liên kết chuyên khoa"
   },
+  "진료과목": {
+    "en": "Departments",
+    "zh": "诊疗科目",
+    "ja": "診療科目",
+    "ru": "Направления",
+    "vi": "Chuyên khoa"
+  },
   "진료과별 운영 시간이 다르므로 예약 시 확인 필요": {
     "en": "Hours vary by dept.; please check upon booking",
     "zh": "各科时间不同，预约时请确认",
@@ -13422,6 +13646,20 @@ export const KO_LABELS = {
     "ru": "Детальное обследование позвоночника",
     "vi": "Khám chuyên sâu cột sống"
   },
+  "척추 통증 체외충격파": {
+    "en": "Shockwave for spinal pain",
+    "zh": "脊柱疼痛体外冲击波",
+    "ja": "脊椎の痛みに対する体外衝撃波",
+    "ru": "Ударно-волновая терапия при боли в спине",
+    "vi": "Sóng xung kích cho đau cột sống"
+  },
+  "척추 후지내측지차단술": {
+    "en": "Medial branch block (facet joint)",
+    "zh": "脊柱后支内侧支阻滞（小关节）",
+    "ja": "脊椎内側枝ブロック",
+    "ru": "Блокада медиальной ветви (фасеточный сустав)",
+    "vi": "Phong bế nhánh giữa (khớp mặt)"
+  },
   "척추·관절 비수술 치료와 뇌신경 진료를 운영하는 병원": {
     "en": "Non-Surgical Spine/Joint & Neurology Hospital",
     "zh": "开展脊柱关节非手术与脑神经诊疗的医院",
@@ -13484,6 +13722,13 @@ export const KO_LABELS = {
     "ja": "脊椎専門・年間1,500名以上の外国人",
     "ru": "Специализация: позвоночник · 1500+ иностранцев в год",
     "vi": "Chuyên khoa Cột sống · 1.500+ bệnh nhân quốc tế/năm"
+  },
+  "척추측만증": {
+    "en": "Scoliosis",
+    "zh": "脊柱侧弯",
+    "ja": "脊柱側弯症",
+    "ru": "Сколиоз",
+    "vi": "Vẹo cột sống"
   },
   "천관우 원장": {
     "en": "Dr. Kwan-woo Cheon",
@@ -13568,6 +13813,13 @@ export const KO_LABELS = {
     "ja": "聴力検査",
     "ru": "Проверка слуха",
     "vi": "Kiểm tra thính lực"
+  },
+  "체외충격파": {
+    "en": "Shockwave therapy",
+    "zh": "体外冲击波",
+    "ja": "体外衝撃波",
+    "ru": "Ударно-волновая терапия",
+    "vi": "Sóng xung kích"
   },
   "체질 상담": {
     "en": "Constitutional Consultation",
@@ -14164,6 +14416,20 @@ export const KO_LABELS = {
     "ru": "Специализированный подбор контактных линз",
     "vi": "Khám chuyên sâu kính áp tròng"
   },
+  "콜라겐 주사": {
+    "en": "Collagen injection",
+    "zh": "胶原蛋白注射",
+    "ja": "コラーゲン注射",
+    "ru": "Инъекция коллагена",
+    "vi": "Tiêm collagen"
+  },
+  "콜라겐 주사 (인대 · 힘줄 재생)": {
+    "en": "Collagen injection (ligament and tendon regeneration)",
+    "zh": "胶原蛋白注射（韧带 · 肌腱再生）",
+    "ja": "コラーゲン注射（靭帯・腱の再生）",
+    "ru": "Инъекция коллагена (связки и сухожилия)",
+    "vi": "Tiêm collagen (tái tạo dây chằng · gân)"
+  },
   "콜라움": {
     "en": "Collaum",
     "zh": "Collaum",
@@ -14521,6 +14787,13 @@ export const KO_LABELS = {
     "ru": "Уменьшение подбородка/челюсти",
     "vi": "Thu nhỏ cằm / hàm"
   },
+  "테니스 엘보 · 골프 엘보": {
+    "en": "Tennis elbow and golfer's elbow",
+    "zh": "网球肘 · 高尔夫球肘",
+    "ja": "テニス肘・ゴルフ肘",
+    "ru": "Теннисный и гольфистский локоть",
+    "vi": "Khuỷu tay tennis · khuỷu tay golf"
+  },
   "토르": {
     "en": "Thor",
     "zh": "Thor",
@@ -14716,6 +14989,13 @@ export const KO_LABELS = {
     "ja": "統合歯科",
     "ru": "Общая стоматология",
     "vi": "Khoa nha khoa tích hợp"
+  },
+  "퇴행성 관절염": {
+    "en": "Knee osteoarthritis",
+    "zh": "退行性关节炎",
+    "ja": "変形性関節症",
+    "ru": "Остеоартрит",
+    "vi": "Thoái hóa khớp"
   },
   "투데이라섹": {
     "en": "2-Day LASEK",
@@ -15515,6 +15795,13 @@ export const KO_LABELS = {
     "ru": "Улучшение текстуры кожи",
     "vi": "Cải thiện kết cấu da"
   },
+  "피부과": {
+    "en": "Dermatology",
+    "zh": "皮肤科",
+    "ja": "皮膚科",
+    "ru": "Дерматология",
+    "vi": "Da liễu"
+  },
   "피부과 전문의": {
     "en": "Dermatologist",
     "zh": "皮肤科专科医生",
@@ -15983,6 +16270,13 @@ export const KO_LABELS = {
     "ja": "同ビル韓方病院との協診",
     "ru": "Совместное лечение с клиникой в том же здании",
     "vi": "Hội chẩn cùng BV Đông y trong cùng tòa nhà"
+  },
+  "한상규 대표원장": {
+    "en": "Dr. Sang-kyu Han, Director",
+    "zh": "Dr. Sang-kyu Han 代表院长",
+    "ja": "Sang-kyu Han 代表院長",
+    "ru": "Д-р Sang-kyu Han, главный врач",
+    "vi": "Bác sĩ Han Sang-kyu, Giám đốc"
   },
   "한약": {
     "en": "Korean Herbal Medicine",
@@ -16508,6 +16802,13 @@ export const KO_LABELS = {
     "ja": "回復ベースのクリニック",
     "ru": "Клиника, ориентированная на восстановление",
     "vi": "Phòng khám tập trung phục hồi"
+  },
+  "회복실": {
+    "en": "Recovery room",
+    "zh": "恢复室",
+    "ja": "回復室",
+    "ru": "Палата восстановления",
+    "vi": "Phòng hồi phục"
   },
   "후발 백내장 레이저": {
     "en": "Secondary Cataract Laser (YAG Capsulotomy)",
