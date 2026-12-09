@@ -70,7 +70,7 @@ export default async function DistributorDetailPage({
   const referrers = await listReferrers(d.id);
   const byId = new Map(referrers.map((r) => [r.id, r]));
   const orders = await db.select().from(checkoutOrders)
-    .where(and(eq(checkoutOrders.distributorId, d.id), inArray(checkoutOrders.kind, ['procedure', 'travel', 'listing'])))
+    .where(and(eq(checkoutOrders.distributorId, d.id), inArray(checkoutOrders.kind, ['procedure', 'travel', 'listing', 'hospital_visit'])))
     .orderBy(desc(checkoutOrders.createdAt)).limit(100);
   const ledger = await db.select().from(commissionLedger).where(eq(commissionLedger.distributorId, d.id))
     .orderBy(desc(commissionLedger.createdAt)).limit(300);
@@ -109,6 +109,7 @@ export default async function DistributorDetailPage({
             {d.userEmail ? ` · 계정 ${d.userEmail}${d.userId ? ' (연결됨)' : ' (가입 대기 — 가입 시 자동 연결)'}` : ''}
           </div>
           <div style={{ fontSize: 12, color: '#6a6a6a', marginTop: 4 }}>QR 링크 <code>{SITE}/r/{d.code}</code> · 추천인 초대 링크 <code>{SITE}/r/{d.code}?join=1</code></div>
+          <div style={{ fontSize: 12, color: '#6a6a6a', marginTop: 4 }}>병원·상품 바로 연결 링크 <code>{SITE}/r/{d.code}?l=en&amp;to=clinics/병원주소</code> (상품은 <code>to=listings/상품주소</code>)</div>
           <Link
             href={`/${d.landingLocale}/me/referral?as=${d.id}`}
             title="이 파트너이 로그인하면 보이는 화면 (조회 전용)"
@@ -292,15 +293,16 @@ export default async function DistributorDetailPage({
               {orders.map((o) => (
                 <tr key={o.id} style={{ borderTop: '1px solid #f0f0f0' }}>
                   <td style={{ padding: '6px 10px', fontWeight: 700 }}>{o.invoiceNo}</td>
-                  <td style={{ padding: '6px 10px' }}>{o.kind === 'travel' ? '여행' : o.kind === 'procedure' ? '시술' : '사이트 예약'}</td>
+                  <td style={{ padding: '6px 10px' }}>{o.kind === 'travel' ? '여행' : o.kind === 'procedure' ? '시술' : o.kind === 'hospital_visit' ? '진료 예약' : '사이트 예약'}</td>
                   <td style={{ padding: '6px 10px' }}>{o.listingTitle}{o.hospitalName ? ` · ${o.hospitalName}` : ''}</td>
                   <td style={{ padding: '6px 10px' }}>{o.patientLabel ?? o.userEmail ?? '—'}</td>
                   <td style={{ padding: '6px 10px' }}>{partnerName(o.partnerId)}</td>
-                  <td style={{ padding: '6px 10px' }}>₩{o.totalWon.toLocaleString('ko-KR')}</td>
-                  <td style={{ padding: '6px 10px' }}>{o.status}</td>
+                  <td style={{ padding: '6px 10px' }}>₩{(o.kind === 'hospital_visit' ? o.procedureAmountWon ?? 0 : o.totalWon).toLocaleString('ko-KR')}</td>
+                  <td style={{ padding: '6px 10px' }}>{o.kind === 'hospital_visit' ? (o.status === 'cancelled' ? '취소' : o.procedureAmountWon ? '정산됨' : o.status === 'paid' ? '예약 확정' : '예약 요청') : o.status}</td>
                   <td style={{ padding: '6px 10px' }}>{o.completedAt ? o.completedAt.toLocaleDateString('ko-KR') : ''}</td>
                   <td style={{ padding: '6px 10px' }}>
-                    {o.status !== 'cancelled' && o.kind !== 'listing' ? (
+                    {/* 정산 전 진료 예약은 여기서 취소하지 않는다 — 환자 예약이 안내 없이 취소되므로 /master/orders 에서 */}
+                    {o.status !== 'cancelled' && o.kind !== 'listing' && (o.kind !== 'hospital_visit' || !!o.procedureAmountWon) ? (
                       <form action={reverseOrderAction}>
                         <input type="hidden" name="distributorId" value={d.id} /><input type="hidden" name="orderId" value={o.id} />
                         <button type="submit" style={{ border: '1px solid #dc2626', color: '#dc2626', background: '#fff', borderRadius: 6, padding: '3px 8px', fontSize: 11, cursor: 'pointer', fontFamily: 'inherit' }}>취소·환수</button>

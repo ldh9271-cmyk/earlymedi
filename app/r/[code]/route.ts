@@ -5,6 +5,7 @@ import { referralPartners } from '@/drizzle/schema/referral-program';
 import { getPartnerByCode, REF_JOIN_COOKIE } from '@/lib/referral/service';
 import { refCookieOptions, setRefCookie } from '@/lib/referral/cookie';
 import { isPublicLocale } from '@/lib/i18n/locales';
+import { referralTargetPath } from '@/lib/referral/deep-link';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +27,7 @@ const APP_UA = /GlowUpTourApp/;
  * 열어 WebView 안에 쿠키를 심는다 (glowuptour-app App.tsx · src/referral.ts).
  *
  *   ?l=<locale>  랜딩 언어 지정 (앱은 사용자가 고른 언어로 연다)
+ *   ?to=<경로>   병원·상품 페이지로 바로 (clinics/<slug>, listings/<slug>) — 모바일도 앱 설치 랜딩 없이 그 페이지로
  *   ?go=web      랜딩의 '웹에서 바로 시작' — 랜딩 없이 홈
  *   ?app=1       앱 WebView 가 쿠키를 심으러 여는 경우 — 랜딩 없이 홈 (UA 로도 판별)
  *   ?join=1      추천인 초대(파트너 코드만 유효) — 가입 후 /me/referral 에서 참여 버튼이 뜬다
@@ -50,7 +52,8 @@ export async function GET(req: Request, { params }: { params: { code: string } }
   const ua = req.headers.get('user-agent') ?? '';
   const fromApp = url.searchParams.get('app') === '1' || APP_UA.test(ua);
   const goWeb = url.searchParams.get('go') === 'web';
-  const showLanding = !join && !fromApp && !goWeb && MOBILE_UA.test(ua);
+  const deepLink = join ? null : referralTargetPath(url.searchParams.get('to'), locale);
+  const showLanding = !join && !deepLink && !fromApp && !goWeb && MOBILE_UA.test(ua);
 
   // 클릭 집계 — 랜딩에서 돌아오는 두 번째 홉(go=web)과 앱이 쿠키를 심으러 여는 호출(app=1)은
   // 같은 스캔이므로 세지 않는다.
@@ -63,7 +66,7 @@ export async function GET(req: Request, { params }: { params: { code: string } }
   }
 
   const target = new URL(
-    join ? `/${locale}/me/referral` : showLanding ? `/${locale}/r/${partner.code}` : `/${locale}`,
+    join ? `/${locale}/me/referral` : deepLink ?? (showLanding ? `/${locale}/r/${partner.code}` : `/${locale}`),
     url.origin,
   );
   const res = NextResponse.redirect(target, 302);

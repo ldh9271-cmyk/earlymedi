@@ -1,5 +1,6 @@
 'use server';
 
+import { cookies } from 'next/headers';
 import { isWithinBookingWindow } from '@/lib/booking/window';
 import 'server-only';
 import { eq, and, sql } from 'drizzle-orm';
@@ -15,6 +16,7 @@ import { notifyInquiryEvent } from '@/lib/notify/admin-alert';
 import { createSupabaseServerClient } from '@/lib/auth/supabase-server';
 import { isValidPassportNo, maskPassportNo, normalizePassportNo } from '@/lib/hospital-visit/passport';
 import { createHospitalVisitRequest } from '@/lib/hospital-visit/service';
+import { REF_COOKIE } from '@/lib/referral/service';
 
 /**
  * Public inquiry intake — no Supabase session, no RLS context.
@@ -269,7 +271,7 @@ export async function submitPublicInquiryAction(
         locale: input.locale, hospitalId: input.hospitalId, hospitalName: input.hospitalName ?? '병원', name: input.name,
         gender: input.gender ?? '', countryCode: input.countryCode, phone: input.phone ?? '', messengerType: input.messengerType ?? '', messengerId: input.messengerId ?? '',
         email: input.email ?? null, birthDate: input.birthDate ?? '', visitYmd: input.visitYmd ?? '', visitTime: input.visitTime ?? '', memo: input.memo, interests: input.interests,
-        passportNo, conversationId: conv.id, userId, userEmail,
+        passportNo, conversationId: conv.id, userId, userEmail, refCode: cookies().get(REF_COOKIE)?.value ?? null,
       });
       invoiceNo = r.invoiceNo;
     } catch (err) {

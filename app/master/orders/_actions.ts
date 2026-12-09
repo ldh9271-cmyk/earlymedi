@@ -144,12 +144,15 @@ export async function settleHospitalActualAction(formData: FormData): Promise<vo
   const id = String(formData.get('id') ?? '');
   const actualAmountWon = Math.round(Number(formData.get('actualAmountWon') ?? 0));
   const procedureYmd = String(formData.get('procedureYmd') ?? '') || null;
+  const feePctRaw = String(formData.get('feePct') ?? '').trim();
+  const feePct = feePctRaw ? Number(feePctRaw) : null;
   if (!id) back(formData, '?error=missing_id');
+  if (feePct !== null && !(feePct > 0 && feePct <= 100)) back(formData, `?error=${encodeURIComponent('병원 수수료율은 0보다 크고 100 이하인 숫자여야 합니다')}`);
   if (!Number.isFinite(actualAmountWon) || actualAmountWon <= 0) {
     back(formData, `?error=${encodeURIComponent('실결제액을 입력해 주세요')}`);
   }
   try {
-    await settleOrderHospitalFeeActual({ orderId: id, actualAmountWon, procedureYmd });
+    await settleOrderHospitalFeeActual({ orderId: id, actualAmountWon, procedureYmd, hospitalFeeBp: feePct === null ? null : Math.round(feePct * 100) });
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'settle_failed';
     if (msg.includes('NEXT_REDIRECT')) throw err;

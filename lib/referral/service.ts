@@ -152,9 +152,9 @@ export async function claimPartnerByEmail(userId: string, email: string): Promis
   return rows.length;
 }
 
-export async function getAttribution(userId: string): Promise<{ partnerId: string; distributorId: string } | null> {
+export async function getAttribution(userId: string): Promise<{ partnerId: string; distributorId: string; createdAt: Date } | null> {
   const [row] = await db
-    .select({ partnerId: referralAttributions.partnerId, distributorId: referralAttributions.distributorId })
+    .select({ partnerId: referralAttributions.partnerId, distributorId: referralAttributions.distributorId, createdAt: referralAttributions.createdAt })
     .from(referralAttributions)
     .where(eq(referralAttributions.userId, userId))
     .limit(1);
@@ -458,6 +458,8 @@ export async function settleOrderHospitalFeeActual(input: {
   /** 시술일 YYYY-MM-DD — 확정 기산일. 없으면 오늘. */
   procedureYmd?: string | null;
   note?: string | null;
+  /** 병원과 계약한 수수료율 (bp). 없으면 파트너 설정의 진료과 요율. */
+  hospitalFeeBp?: number | null;
 }): Promise<{ rows: number; total: number }> {
   const [order] = await db.select().from(checkoutOrders).where(eq(checkoutOrders.id, input.orderId)).limit(1);
   if (!order) throw new Error('order_not_found');
@@ -479,7 +481,7 @@ export async function settleOrderHospitalFeeActual(input: {
   if (!category) throw new Error('의료상품 주문이 아닙니다');
 
   const config = await getDistributorConfig(order.distributorId);
-  const feeBp = resolveFeeBp(category, config);
+  const feeBp = input.hospitalFeeBp ?? resolveFeeBp(category, config);
   if (feeBp <= 0) throw new Error('이 진료과의 수수료율이 0입니다');
 
   const chain = order.partnerId

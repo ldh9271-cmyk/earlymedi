@@ -21,7 +21,7 @@ import {
  *  - 진료 예약 확정 / 입금 확인 / 예약 확정(예약금) / 취소 — 되돌리기 어려운 동작은 ConfirmForm 확인 창
  *  - StayQuoteBox: 호텔·예약 요청 → 견적 발행, 견적 → 메신저용 결제 링크
  *  - CancelRefundBox: 결제 건 취소·환불(토스 취소 API / 알리페이 수동)
- *  - HospitalSettleBox: 파트너 귀속 의료상품 병원 실결제액 정산
+ *  - HospitalSettleBox: 파트너 귀속 의료상품·진료 예약의 병원 실결제액 정산
  *  - MerchantSettleBox: QR 방문 확인 뒤 가맹점 최종금액 · 수수료 정산
  */
 export function OrderActions({ order: r, category }: { order: typeof checkoutOrders.$inferSelect; category: RefundCategory }): JSX.Element {
@@ -86,15 +86,17 @@ export function OrderActions({ order: r, category }: { order: typeof checkoutOrd
 }
 
 /**
- * 병원 실결제액 확정 박스 — 파트너 귀속 의료상품 주문(paid + 진료과 스탬프)에만
+ * 병원 실결제액 확정 박스 — 파트너 귀속 의료상품 주문·진료 예약(paid + 진료과 스탬프)에만
  * 표시. 수수료 원장은 플랫폼 결제액이 아니라 여기 입력한 병원 실결제액으로
  * 만들어진다. 정산 후에도 금액 정정(재정산)이 가능하다.
  */
 function HospitalSettleBox({ order: r }: { order: typeof checkoutOrders.$inferSelect }): JSX.Element | null {
   if (r.status !== 'paid' || !r.distributorId || !r.procedureCategory) return null;
-  const meta = (r.meta ?? {}) as { hospitalFeeSettledAt?: string; hospitalActualAmountWon?: number };
+  const meta = (r.meta ?? {}) as { hospitalFeeSettledAt?: string; hospitalActualAmountWon?: number; voucher?: VoucherMeta };
   const settled = typeof meta.hospitalActualAmountWon === 'number' && meta.hospitalActualAmountWon > 0;
   const feePct = r.hospitalFeeBp != null ? r.hospitalFeeBp / 100 : null;
+  // 병원이 QR 화면에서 넣은 최종 결제금액이 있으면 미리 채운다 (운영자가 확인하고 누른다)
+  const declared = meta.voucher?.settlement?.finalAmountWon;
   return (
     <div
       style={{
@@ -117,11 +119,11 @@ function HospitalSettleBox({ order: r }: { order: typeof checkoutOrders.$inferSe
         <input
           name="actualAmountWon"
           type="number"
-          min={10000}
-          step={10000}
+          min={1}
+          step={1}
           required
           placeholder="병원 실결제액 (원)"
-          defaultValue={settled ? meta.hospitalActualAmountWon : undefined}
+          defaultValue={settled ? meta.hospitalActualAmountWon : declared || undefined}
           style={{
             width: 140, border: '1px solid #dddddd', borderRadius: 8,
             padding: '4px 8px', fontSize: 12, fontFamily: 'inherit',
@@ -135,6 +137,20 @@ function HospitalSettleBox({ order: r }: { order: typeof checkoutOrders.$inferSe
           style={{
             border: '1px solid #dddddd', borderRadius: 8,
             padding: '3px 8px', fontSize: 12, fontFamily: 'inherit',
+          }}
+        />
+        <input
+          name="feePct"
+          type="number"
+          min={0.01}
+          max={100}
+          step={0.01}
+          placeholder="요율 %"
+          defaultValue={feePct ?? undefined}
+          title="병원과 계약한 유치 수수료율 — 비우면 파트너 설정의 진료과 요율"
+          style={{
+            width: 70, border: '1px solid #dddddd', borderRadius: 8,
+            padding: '4px 8px', fontSize: 12, fontFamily: 'inherit',
           }}
         />
         <button type="submit" style={btnStyle(settled ? '#6a6a6a' : '#c2143c')}>

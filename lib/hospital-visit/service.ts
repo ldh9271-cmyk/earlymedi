@@ -2,9 +2,12 @@ import 'server-only';
 import { eq } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { checkoutOrders } from '@/drizzle/schema/checkout-orders';
+import { hospitals } from '@/drizzle/schema/hospitals';
 import { sendAdminTelegram } from '@/lib/notify/admin-alert';
 import { encryptPii } from '@/lib/encryption/pgcrypto';
 import { maskPassportNo } from '@/lib/hospital-visit/passport';
+import { attributeUser, getAttribution, getDistributorConfig } from '@/lib/referral/service';
+import { resolveFeeBp } from '@/lib/referral/commission';
 import { fill, sendPushToUser } from '@/lib/push/expo';
 import { sendTripEmail } from '@/lib/ai/trip-planner';
 import { voucherUrl } from '@/lib/voucher/token';
@@ -88,7 +91,34 @@ export type HospitalVisitRequestInput = {
   passportNo: string | null;
   userId: string | null;
   userEmail: string | null;
+  /** 추천 링크 쿠키(gu_ref) 값 — 아직 귀속되지 않은 회원이면 이 예약에서 귀속한다 */
+  refCode?: string | null;
 };
+
+type VisitReferral = { partnerId: string; distributorId: string; procedureCategory: string; hospitalFeeBp: number };
+
+/**
+ * 진료 예약의 파트너 귀속 — 회원이 파트너·추천인 소개로 왔으면 주문에 파트너와 진료과·요율을 남긴다.
+ * 그래야 /master/orders 의 '병원 실결제액' 정산이 이 예약번호에 그대로 붙고, 파트너 화면도 같은 번호로 보인다.
+ * 귀속 조회가 실패해도 예약은 막지 않는다.
+ */
+async function visitReferral(userId: string | null, hospitalId: string | null | undefined, opts: { refCode?: string | null; before?: Date } = {}): Promise<VisitReferral | null> {
+  if (!userId) return null;
+  try {
+    if (opts.refCode) await attributeUser(userId, opts.refCode, 'visit');
+    const att = await getAttribution(userId);
+    if (!att || (opts.before && att.createdAt > opts.before)) return null;
+    const [h] = hospitalId
+      ? await db.select({ primaryCategories: hospitals.primaryCategories }).from(hospitals).where(eq(hospitals.id, hospitalId)).limit(1)
+      : [];
+    const procedureCategory = h?.primaryCategories?.[0] ?? 'default';
+    const config = await getDistributorConfig(att.distributorId);
+    return { partnerId: att.partnerId, distributorId: att.distributorId, procedureCategory, hospitalFeeBp: resolveFeeBp(procedureCategory, config) };
+  } catch (e) {
+    console.warn('[hospital-visit] 파트너 귀속 확인 실패', e instanceof Error ? e.message : e);
+    return null;
+  }
+}
 
 export async function createHospitalVisitRequest(input: HospitalVisitRequestInput): Promise<{ orderId: string; invoiceNo: string }> {
   const meta: HospitalVisitMeta = {
@@ -101,9 +131,11 @@ export async function createHospitalVisitRequest(input: HospitalVisitRequestInpu
     meta.passportEnc = await encryptPii(input.passportNo);
     meta.passportMasked = maskPassportNo(input.passportNo);
   }
+  const referral = await visitReferral(input.userId, input.hospitalId, { refCode: input.refCode });
   for (let i = 0; i < 5; i++) {
     try {
       const [r] = await db.insert(checkoutOrders).values({
+        ...referral,
         invoiceNo: makeInvoiceNo(), locale: input.locale, listingSlug: null, listingTitle: `${input.hospitalName} 진료 예약`.slice(0, 120), interestKey: HOSPITAL_VISIT_KIND,
         reserveDate: formatReserveDate(input.visitYmd, input.locale), reserveYmd: input.visitYmd, reserveTime: input.visitTime, guests: 1,
         unitPriceWon: 0, subtotalWon: 0, serviceFeeWon: 0, totalWon: 0, paymentMethod: 'none', status: 'issued',
@@ -129,7 +161,10 @@ export async function confirmHospitalVisit(orderId: string, patch: { visitYmd?: 
   const visitYmd = patch.visitYmd || o.reserveYmd || meta.visitYmd || '';
   const visitTime = patch.visitTime || o.reserveTime;
   const now = new Date();
+  // 예약 때 파트너가 기록되지 않은 건(기록 기능 전의 예약 등) — 예약보다 먼저 귀속된 회원이면 지금 남긴다
+  const referral = o.distributorId ? null : await visitReferral(o.userId, meta.hospitalId, { before: o.createdAt });
   await db.update(checkoutOrders).set({
+    ...referral,
     status: 'paid', paidAt: o.paidAt ?? now,
     reserveYmd: visitYmd || o.reserveYmd, reserveDate: visitYmd ? formatReserveDate(visitYmd, o.locale) : o.reserveDate, reserveTime: visitTime,
     meta: { ...meta, visitYmd, visitTime, reserveConfirmedAt: meta.reserveConfirmedAt ?? now.toISOString() },

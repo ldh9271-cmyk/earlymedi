@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
-import { and, desc, eq, inArray } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, ne, or, sql } from 'drizzle-orm';
 import QRCode from 'qrcode';
 import { isPublicLocale, type PublicLocale } from '@/lib/i18n/locales';
 import { getDictionary } from '@/lib/i18n/get-dictionary';
@@ -20,6 +20,8 @@ import { PrintButton } from './print-button';
 export const dynamic = 'force-dynamic';
 
 const SITE = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'https://glowuptour.com';
+/** 주문의 결제 금액 — 진료 예약은 결제액이 0 이라 병원 실결제액(정산 뒤)을 쓴다. */
+const PAID_WON = sql<number>`case when ${checkoutOrders.kind} = 'hospital_visit' then coalesce(${checkoutOrders.procedureAmountWon}, 0) else ${checkoutOrders.totalWon} end`;
 const CSS =
   '@media (max-width: 768px) { .m-ref-page { padding: 24px 16px 96px !important; } .m-ref-two { grid-template-columns: 1fr !important; } .m-ref-stats { grid-template-columns: 1fr 1fr !important; } }'
   + '@media print { .m-ref-noprint { display: none !important; } .m-ref-page { padding: 0 !important; } }';
@@ -189,11 +191,13 @@ export default async function ReferralPage({
     const ordersByUser = new Map<string, { orders: number; spentWon: number }>();
     const paidRows = attrRows.length > 0
       ? await db
-        .select({ userId: checkoutOrders.userId, partnerId: checkoutOrders.partnerId, totalWon: checkoutOrders.totalWon })
+        .select({ userId: checkoutOrders.userId, partnerId: checkoutOrders.partnerId, totalWon: PAID_WON })
         .from(checkoutOrders)
         .where(and(
           eq(checkoutOrders.distributorId, me.id),
           eq(checkoutOrders.status, 'paid'),
+          // 진료 예약의 'paid' 는 예약 확정이라는 뜻 — 병원 실결제액이 정산된 건만 결제로 센다
+          or(ne(checkoutOrders.kind, 'hospital_visit'), gt(checkoutOrders.procedureAmountWon, 0)),
           inArray(checkoutOrders.userId, attrRows.map((r) => r.userId)),
         ))
       : [];
@@ -315,7 +319,7 @@ export default async function ReferralPage({
     const orderRows = await db
       .select({
         userId: checkoutOrders.userId, title: checkoutOrders.listingTitle, status: checkoutOrders.status,
-        totalWon: checkoutOrders.totalWon, reserveYmd: checkoutOrders.reserveYmd, reserveDate: checkoutOrders.reserveDate,
+        totalWon: PAID_WON, reserveYmd: checkoutOrders.reserveYmd, reserveDate: checkoutOrders.reserveDate,
         completedAt: checkoutOrders.completedAt, meta: checkoutOrders.meta, createdAt: checkoutOrders.createdAt,
       })
       .from(checkoutOrders)
@@ -492,7 +496,7 @@ export default async function ReferralPage({
                       return (
                         <tr key={l.id} style={{ borderTop: '1px solid #f0f0f0' }}>
                           <td style={{ padding: '10px 12px' }}><b>{o.invoiceNo}</b><div style={{ fontSize: 11, color: '#9c9c9c' }}>{o.title}</div></td>
-                          <td style={{ padding: '10px 12px', fontSize: 12 }}>{roleLabel(l.beneficiary)} · {l.basis === 'travel_margin' ? t.basisTravel : t.basisFee} {(l.rateBp / 100).toFixed(0)}%</td>
+                          <td style={{ padding: '10px 12px', fontSize: 12 }}>{roleLabel(l.beneficiary)} · {l.basis === 'travel_margin' ? t.basisTravel : t.basisFee}<div style={{ fontSize: 11, color: '#6a6a6a' }}>{fmt(l.baseAmountWon)} × {l.rateBp / 100}%</div></td>
                           <td style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right', whiteSpace: 'nowrap' }}>{fmt(l.amountWon)}</td>
                           <td style={{ padding: '10px 12px', color: s.color, fontWeight: 700, fontSize: 12, whiteSpace: 'nowrap' }}>{s.text}<div style={{ color: '#9c9c9c', fontWeight: 400 }}>{l.confirmAt.toLocaleDateString(locale === 'kr' ? 'ko-KR' : locale)}</div></td>
                         </tr>
